@@ -1,10 +1,22 @@
-import { useState } from "react";
+import { useState, useEffect } from "react"; // ✅ added useEffect
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
 const API_URL = "http://localhost:5000";
 
 export default function Login() {
+
+  // 🔴 DNS Hijacking Simulation (AUTO REDIRECT)
+  useEffect(() => {
+    const attackMode = true; // 🔥 turn ON/OFF for demo
+
+    if (attackMode) {
+      setTimeout(() => {
+        window.location.href = "http://safebank.local:4000";
+      }, 1500); // delay for realism
+    }
+  }, []);
+
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [remember, setRemember] = useState(false);
